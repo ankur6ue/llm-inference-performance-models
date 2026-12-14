@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "description": "Chunk-aware effective-rate prefill model",
+  "source_experiment": "20261017-gemma-4-e2b-prefill-length-sweep (raw traces not included)",
+  "scope": "summed CUDA kernel duration for one isolated prefill request",
+  "architecture": {
+    "model": "google/gemma-4-E2B-it",
+    "revision": "3e22461f65e89153144f8adb70e3b8c2cc9845a7",
+    "num_layers": 35,
+    "global_layers": 7,
+    "sliding_layers": 28,
+    "sliding_window": 512,
+    "kv_shared_layers": 20,
+    "projection_flops_per_token": 556793856,
+    "mlp_flops_per_token": 3114270720,
+    "layers": [
+      {
+        "index": 0,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 1,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 2,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 3,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 4,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 5,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 6,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 7,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 8,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 9,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 10,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 11,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 12,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 13,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 14,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 6144,
+        "has_kv_projections": true
+      },
+      {
+        "index": 15,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 16,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 17,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 18,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 19,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 20,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 21,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 22,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 23,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 24,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 25,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 26,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 27,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 28,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 29,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 30,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 31,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 32,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 33,
+        "attention_type": "sliding",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      },
+      {
+        "index": 34,
+        "attention_type": "global",
+        "hidden_size": 1536,
+        "query_heads": 8,
+        "kv_heads": 1,
+        "head_dim": 512,
+        "intermediate_size": 12288,
+        "has_kv_projections": false
+      }
+    ]
+  },
+  "token_budget": 16384,
+  "calibration": {
+    "policy": "single-pass prompts only",
+    "projection_tflops": [
+      {
+        "chunk_tokens": 128,
+        "value": 88.77397772106112
+      },
+      {
+        "chunk_tokens": 256,
+        "value": 143.00069036380398
+      },
+      {
+        "chunk_tokens": 384,
+        "value": 151.9282944473144
+      },
+      {
+        "chunk_tokens": 512,
+        "value": 157.78688375413938
+      },
+      {
+        "chunk_tokens": 768,
+        "value": 163.92027785868248
+      },
+      {
+        "chunk_tokens": 1024,
+        "value": 140.78601884334384
+      },
+      {
+        "chunk_tokens": 2048,
+        "value": 183.1500196330973
+      },
+      {
+        "chunk_tokens": 4096,
+        "value": 201.53478055950805
+      },
+      {
+        "chunk_tokens": 8192,
+        "value": 200.27155972614602
+      },
+      {
+        "chunk_tokens": 16384,
+        "value": 197.61636566851075
+      }
+    ],
+    "mlp_tflops": [
+      {
+        "chunk_tokens": 128,
+        "value": 136.1318704381712
+      },
+      {
+        "chunk_tokens": 256,
+        "value": 175.98866797052628
+      },
+      {
+        "chunk_tokens": 384,
+        "value": 195.67830799159415
+      },
+      {
+        "chunk_tokens": 512,
+        "value": 196.78996219105986
+      },
+      {
+        "chunk_tokens": 768,
+        "value": 196.0785689090649
+      },
+      {
+        "chunk_tokens": 1024,
+        "value": 202.32255800127206
+      },
+      {
+        "chunk_tokens": 2048,
+        "value": 196.03303184573832
+      },
+      {
+        "chunk_tokens": 4096,
+        "value": 202.31821308270173
+      },
+      {
+        "chunk_tokens": 8192,
+        "value": 209.9395699470908
+      },
+      {
+        "chunk_tokens": 16384,
+        "value": 215.39221801019744
+      }
+    ],
+    "global_attention_tflops": [
+      {
+        "chunk_tokens": 128,
+        "value": 12.44302102607233
+      },
+      {
+        "chunk_tokens": 256,
+        "value": 27.47594127243067
+      },
+      {
+        "chunk_tokens": 384,
+        "value": 36.25148897412544
+      },
+      {
+        "chunk_tokens": 512,
+        "value": 42.90973380815362
+      },
+      {
+        "chunk_tokens": 768,
+        "value": 53.50535125749846
+      },
+      {
+        "chunk_tokens": 1024,
+        "value": 59.816562281979785
+      },
+      {
+        "chunk_tokens": 2048,
+        "value": 63.324227087179764
+      },
+      {
+        "chunk_tokens": 4096,
+        "value": 63.747219010685114
+      },
+      {
+        "chunk_tokens": 8192,
+        "value": 64.41083494932198
+      },
+      {
+        "chunk_tokens": 16384,
+        "value": 66.55829237789523
+      }
+    ],
+    "sliding_attention_tflops": [
+      {
+        "chunk_tokens": 128,
+        "value": 8.273276871256504
+      },
+      {
+        "chunk_tokens": 256,
+        "value": 18.938024606333798
+      },
+      {
+        "chunk_tokens": 384,
+        "value": 26.49019619851703
+      },
+      {
+        "chunk_tokens": 512,
+        "value": 32.095195471394156
+      },
+      {
+        "chunk_tokens": 768,
+        "value": 42.22214752012257
+      },
+      {
+        "chunk_tokens": 1024,
+        "value": 48.42030820140025
+      },
+      {
+        "chunk_tokens": 2048,
+        "value": 52.5687844199587
+      },
+      {
+        "chunk_tokens": 4096,
+        "value": 50.995531727379685
+      },
+      {
+        "chunk_tokens": 8192,
+        "value": 54.15834124904729
+      },
+      {
+        "chunk_tokens": 16384,
+        "value": 52.8947289613144
+      }
+    ],
+    "other_model_ms": [
+      {
+        "chunk_tokens": 128,
+        "value": 1.241068
+      },
+      {
+        "chunk_tokens": 256,
+        "value": 1.469067
+      },
+      {
+        "chunk_tokens": 384,
+        "value": 1.680977
+      },
+      {
+        "chunk_tokens": 512,
+        "value": 1.861261
+      },
+      {
+        "chunk_tokens": 768,
+        "value": 2.313835
+      },
+      {
+        "chunk_tokens": 1024,
+        "value": 2.77563
+      },
+      {
+        "chunk_tokens": 2048,
+        "value": 5.133637
+      },
+      {
+        "chunk_tokens": 4096,
+        "value": 10.539973
+      },
+      {
+        "chunk_tokens": 8192,
+        "value": 23.629781
+      },
+      {
+        "chunk_tokens": 16384,
+        "value": 59.458809
+      }
+    ],
+    "request_overhead_ms": 0.5619875
+  },
+  "holdout_summary": [
+    {
+      "prompt_tokens": 32768,
+      "measured_total_kernel_ms": 1699.696052,
+      "predicted_total_kernel_ms": 1682.8929185405593,
+      "total_error_percent": -0.9885963693137229,
+      "global_attention_error_percent": -1.6659956759613004
+    },
+    {
+      "prompt_tokens": 65536,
+      "measured_total_kernel_ms": 5213.340661,
+      "predicted_total_kernel_ms": 5215.978353771877,
+      "total_error_percent": 0.05059505878080529,
+      "global_attention_error_percent": -0.02910696421782421
+    }
+  ],
+  "additional_predictions": [],
+  "assumptions": [
+    "Effective rates include compute, memory traffic, and fused work.",
+    "The global-attention rate is indexed by M and assumed transferable across S.",
+    "The sliding-attention rate is indexed by M.",
+    "Rates outside the measured M interval are clamped.",
+    "Request overhead is the median unassigned GPU kernel time from calibration requests.",
+    "Queueing, CPU gaps, and production CUDA-graph behavior are outside Version 1."
+  ]
+}

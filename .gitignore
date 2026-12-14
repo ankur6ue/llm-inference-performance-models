@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+results/
+*.nsys-rep
+*.sqlite
+*.sqlite3
+*.safetensors
+*.pt
+*.pth
+*.log
