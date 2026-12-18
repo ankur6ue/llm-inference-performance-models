@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
 
 import run_prefill_sweep as sweep
 
@@ -61,6 +64,23 @@ class AttentionWorkTest(unittest.TestCase):
             sweep.sliding_pairs(9, window=4) - sweep.sliding_pairs(8, window=4),
             4,
         )
+
+
+class GpuMetricsTest(unittest.TestCase):
+    def test_missing_and_empty_metrics_are_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "capture.sqlite"
+            with sqlite3.connect(path) as connection:
+                connection.execute("CREATE TABLE other_table (value INTEGER)")
+            with self.assertRaisesRegex(RuntimeError, "no GPU_METRICS table"):
+                sweep.require_gpu_metrics(path)
+            with sqlite3.connect(path) as connection:
+                connection.execute("CREATE TABLE GPU_METRICS (value INTEGER)")
+            with self.assertRaisesRegex(RuntimeError, "no GPU metric samples"):
+                sweep.require_gpu_metrics(path)
+            with sqlite3.connect(path) as connection:
+                connection.execute("INSERT INTO GPU_METRICS VALUES (1)")
+            sweep.require_gpu_metrics(path)
 
 
 if __name__ == "__main__":

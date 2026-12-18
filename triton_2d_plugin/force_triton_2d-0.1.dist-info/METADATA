@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: force-triton-2d
+Version: 0.1
+Summary: Experiment-only switch for the vLLM Triton attention path

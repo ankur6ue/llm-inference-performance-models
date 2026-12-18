@@ -5,6 +5,21 @@ performance. The reference experiments use Google Gemma 4 E2B, a single
 NVIDIA RTX 5090, and vLLM. The code and data are intended for learning and
 experimentation, not as universal performance predictions.
 
+## Script guide
+
+| Goal | Start here |
+| --- | --- |
+| Cache the model or check a single generation | [download_model.py](download_model.py), [run_trial.py](run_trial.py) |
+| Measure and model prefill | [run_prefill_sweep.py](run_prefill_sweep.py), [analyze_prefill_model.py](analyze_prefill_model.py), [predict_prefill_transfer.py](predict_prefill_transfer.py) |
+| Compare TTFT and GPU time | [run_small_prompt_ttft.py](run_small_prompt_ttft.py), [run_kernel_time_sweep.py](run_kernel_time_sweep.py) |
+| Measure, predict and plot decode ITL | [run_decode_model.py](run_decode_model.py), [fit_itl.py](fit_itl.py) |
+| Inspect an Nsight trace | [walk_through_profile.py](walk_through_profile.py) |
+| Compare split and unsplit attention | [profile_decode_views.py](profile_decode_views.py), [profile_attention_ncu.py](profile_attention_ncu.py) |
+| Analyze and plot hardware counters | [summarize_systems.py](summarize_systems.py), [summarize_compute.py](summarize_compute.py), [plot_metrics.py](plot_metrics.py) |
+
+See [PROFILING.md](PROFILING.md) for the Nsight Systems and Compute commands,
+expected capture layout, and how to regenerate the CSVs and plots.
+
 ## What is predicted?
 
 | Model | Prediction | Important distinction |
@@ -105,6 +120,9 @@ python predict_prefill_transfer.py \
 # Estimate the reference decode workload at an in-grid context/concurrency.
 python run_decode_model.py predict calibration/e2b-rtx5090-decode.json \
   --context 16384 --concurrency 4
+
+# Recreate the three decode ITL plots and two fit tables without a GPU.
+python fit_itl.py calibration/e2b-rtx5090-decode.json --output-dir results/itl-fit
 ```
 
 Prefill reports are written to `results/predictions/` by default; use
@@ -120,6 +138,10 @@ needed. Their output directories must not already exist. Results under
 `results/` are ignored by Git because raw traces and logs can be very large.
 
 ```bash
+# Optional: download the pinned checkpoint and test one text-only request.
+python download_model.py
+python run_trial.py --gpu 0 --enforce-eager
+
 # Short prefill smoke sweep, then analyze the resulting SQLite exports.
 python run_prefill_sweep.py --gpu 0 --prompt-lengths 128 512 1024 \
   --token-budget 1024 --output-dir results/prefill-smoke

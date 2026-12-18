@@ -108,6 +108,10 @@ def parse_args() -> argparse.Namespace:
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpu", default="0", help="Physical GPU index")
+    parser.add_argument(
+        "--gpu-metrics", action="store_true",
+        help="Sample Nsight GPU hardware metrics (requires counter access)",
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8012)
     parser.add_argument("--model", default=MODEL_ID)
@@ -297,6 +301,7 @@ class ProfiledServer:
         self.process: subprocess.Popen[str] | None = None
         self.log_handle: Any = None
         self.capture_active = False
+        self.environment_overrides: dict[str, str] = {}
 
     @property
     def base_url(self) -> str:
@@ -329,6 +334,7 @@ class ProfiledServer:
         # runner executes the same model modules and exposes the documented
         # layer ranges needed for attribution.
         environment["VLLM_USE_V2_MODEL_RUNNER"] = "0"
+        environment.update(self.environment_overrides)
 
         # Keep Ninja and the other virtual-environment tools visible to vLLM.
         venv_bin = str(Path(self.server_command[0]).parent)
@@ -377,6 +383,11 @@ class ProfiledServer:
             "--force-overwrite=true",
             "--stats=false",
         ]
+        if getattr(self.args, "gpu_metrics", False):
+            command.extend([
+                f"--gpu-metrics-devices={self.args.gpu}",
+                "--gpu-metrics-frequency=10000",
+            ])
         completed = run_command(command)
         self._record_control("start capture", command, completed)
         self.capture_active = True
@@ -530,6 +541,19 @@ def export_sqlite(nsys: str, report_path: Path) -> Path:
         encoding="utf-8",
     )
     return sqlite_path
+
+
+def require_gpu_metrics(sqlite_path: Path) -> None:
+    """Fail rather than mistake an ordinary CUDA trace for a metrics capture."""
+    with sqlite3.connect(sqlite_path.resolve().as_uri() + "?mode=ro", uri=True) as connection:
+        tables = {row[0] for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table'"
+        )}
+        if "GPU_METRICS" not in tables:
+            raise RuntimeError("Nsight export has no GPU_METRICS table; check counter permissions")
+        count = connection.execute("SELECT COUNT(*) FROM GPU_METRICS").fetchone()[0]
+        if not count:
+            raise RuntimeError("Nsight export contains no GPU metric samples")
 
 
 def module_name(marker_text: str | None) -> str | None:
@@ -737,6 +761,8 @@ def profile_length(
     if not report_path.exists():
         raise RuntimeError(f"Nsight did not create {report_path}")
     sqlite_path = export_sqlite(server.nsys, report_path)
+    if getattr(server.args, "gpu_metrics", False):
+        require_gpu_metrics(sqlite_path)
     records = load_kernel_records(sqlite_path, global_layers)
     summary = summarize_records(records, args.measured_requests)
     if summary["attention_kernels_without_layer"]:
@@ -1073,6 +1099,7 @@ def main() -> None:
         "revision": args.revision,
         "settings": {
             "gpu": args.gpu,
+            "gpu_metrics": args.gpu_metrics,
             "prompt_lengths": args.prompt_lengths,
             "output_tokens": 1,
             "concurrency": 1,

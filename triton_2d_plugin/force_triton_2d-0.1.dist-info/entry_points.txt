@@ -1,0 +1,2 @@
+[vllm.general_plugins]
+force_triton_2d = force_triton_2d:register
